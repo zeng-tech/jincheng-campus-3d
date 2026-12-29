@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.glb
+docs/*.json
+docs/*.csv
+docs/数据完整性清单.md
+docs/photos/
+.DS_Store
+Thumbs.db

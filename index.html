@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在成都锦城学院三维校园中逐栋查看教学楼与学生公寓，沿湖畔、林荫道和楼间小路漫游。"><title>成都锦城学院 · 三维校园</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/walk.css"><link rel="icon" href="data:,"></head>
+<body><div id="loading" role="status"><div class="loadBox"><b>成都锦城学院</b><div class="loadTrack"><i></i></div><span>正在载入三维校园…</span></div></div><div id="view"></div>
+<div id="pins"></div>
+<header class="float" id="brand">
+ <div class="seal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 39h38M8 35h32M10 31V22m6 9v-9m6 9v-9m5 9v-9m6 9v-9m6 9v-9M6 19h36M10 16h28M14 16a10 10 0 0 1 20 0m-14 0Q20 6 24 6t4 10M24 3v3"/></svg></div>
+ <div><h1>成都锦城学院</h1><div class="en">JINCHENG  ·  CAMPUS GIS</div></div>
+</header>
+<nav id="times" class="float" aria-label="光影时段"></nav>
+<div class="float" id="actions"></div>
+<div id="recording" hidden></div>
+<section id="guide" class="float">
+ <button id="fold"><span data-i="map"></span>校园导览<span data-i="chev"></span></button>
+ <div id="dormGuide" aria-label="宿舍区视角"><button type="button" data-area="dorms" aria-pressed="false">中部宿舍</button><button type="button" data-area="east" aria-pressed="false">东侧宿舍</button></div>
+ <select id="catalog" aria-label="逐栋查看"><option value="">逐栋查看 · 53 栋</option></select>
+ <div id="spots"></div>
+</section>
+<aside id="info" class="float" hidden></aside>
+<section id="layers" class="float" hidden><strong>场景图层</strong><div id="layerList"></div></section>
+<div id="side">
+ <button id="compass" class="float" title="正北朝上" aria-label="正北朝上"><div id="north"><b>N</b><svg width="28" height="30" viewBox="0 0 32 36"><path fill="#de644f" d="M16 2L9 19l7-3 7 3Z"/><path fill="#819599" d="M16 34L9 19l7 3 7-3Z"/></svg></div></button>
+ <div id="vertical" class="float"></div>
+</div>
+<div id="player" class="float">
+ <button id="play" aria-label="播放" title="播放"></button>
+ <div id="track"><button id="route"><span></span><span data-i="chev"></span></button><div id="routes" class="float" hidden></div></div>
+ <input type="range" id="progress" min="0" max="1000" value="0" aria-label="漫游进度">
+ <span id="clock"></span>
+ <button id="loop" data-i="loop" aria-label="循环播放" title="循环播放"></button>
+</div>
+<div id="verify" class="float"><button id="traceBtn">地物轮廓</button><button id="gridBtn">50 m 网格</button><button id="plan">正北俯视</button></div><a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>
+<div id="message" role="status"></div>
+<noscript>请开启浏览器 JavaScript 以体验 3D 校园。</noscript>
+
+<dialog id="manual"><form method="dialog"><button id="dismiss" data-i="x" aria-label="关闭"></button></form>
+<small>JINCHENG  /  GEOGRAPHIC DATA</small>
+<h2>锦城坐标 · 模型说明</h2>
+<p>左键旋转、右键平移、滚轮缩放。点选楼体可高亮单栋并查看建筑详情。按 R 复位，指南针切换至北向上。单指旋转，双指平移与缩放。</p>
+<h3>角色漫游</h3>
+<p>右侧步行图标可开始跟随或选路线漫步。单击地面放置角色，双击进入。拖动转向，WASD 或方向键移动，点地面会尝试寻路。Shift 切换步行和骑行。按 Esc 或向外滚动数次返回沙盘。</p>
+<p>锦城嘉苑可以单独关闭。沿苹果湖栈道可步行到天知亭。</p>
+<h3>逐栋查看</h3>
+<p>在校园导览下拉框中选楼，或点开楼体后选「单栋查看」。此时暂时隐藏周边，页面上的 # 编号对应建筑档案。可旋转模型、切换侧后方或查看屋面。点「回到校园」恢复。32 栋多层学生公寓均可独立查看。选「中部宿舍」或「东侧宿舍」可查看楼间通道，在角色漫游中选「公寓间小路」即可步行穿过。</p>
+<h3>实景屋顶</h3>
+<p>点选图书馆或忠孝大楼，即可打开对应的在线全景。在建筑卡片或「图层 → 穹顶」中可同时切换六处穹顶。关闭后保留塔身、鼓座与屋面。</p>
+<h3>地图与模型</h3>
+<p>点「正北俯视」后打开「地物轮廓」。橙线为建筑，紫线为运动场，蓝线为水系，青线为道路。可再隐藏建筑查看底部轮廓。斜视下，基底与屋顶有透视视差。网格每格 50 米，E 表示向东，N 表示向北。</p>
+<p>校界来自 OSM way/612460513。WGS84 平面投影以校界面积质心为原点。校园模型包含 53 个建筑档案。</p>
+<p>广进门、严出门和至善大楼可在「图层」中单独关闭。模型用于校园展示，请勿代替测绘或现场导航。</p>
+<p>选择底部镜头并播放。右上方相机导出 PNG，摄像机录制 WebM，再次点击停止并下载，仅包含三维画面。</p>
+</dialog>
+<script src="vendor/three-r170.min.js"></script>
+<script src="src/scene.js"></script><script src="src/light.js"></script><script src="src/routes.js"></script><script src="src/review.js"></script><script src="src/ui.js"></script>
+<script src="src/walk-site.js"></script><script src="src/walk-figure.js"></script><script src="src/walk-nav.js"></script><script src="src/walk.js"></script>
+<script>Promise.resolve().then(()=>loadWorld()).catch(e=>{console.error(e);const el=document.querySelector('#loading .loadBox');el.querySelector('span').textContent='未能打开校园模型，请检查网络或浏览器的图形加速设置。';const b=document.createElement('button');b.textContent='重新加载';b.onclick=()=>location.reload();el.append(b)})</script></body></html>
